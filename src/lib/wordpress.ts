@@ -22,27 +22,39 @@ export interface WPCategory {
 }
 
 export async function getPosts(page = 1, perPage = 10): Promise<WPPost[]> {
-  const res = await fetch(
-    `${WP_API_URL}/posts?page=${page}&per_page=${perPage}&_embed`,
-    { next: { revalidate: 3600 } }
-  );
-  if (!res.ok) return [];
-  return res.json();
+  try {
+    const res = await fetch(
+      `${WP_API_URL}/posts?page=${page}&per_page=${perPage}&_embed`,
+      { next: { revalidate: 3600 } }
+    );
+    if (!res.ok) return [];
+    return res.json();
+  } catch {
+    return [];
+  }
 }
 
 export async function getPostBySlug(slug: string): Promise<WPPost | null> {
-  const res = await fetch(`${WP_API_URL}/posts?slug=${encodeURIComponent(slug)}&_embed`, {
-    next: { revalidate: 3600 },
-  });
-  if (!res.ok) return null;
-  const posts: WPPost[] = await res.json();
-  return posts[0] || null;
+  try {
+    const res = await fetch(`${WP_API_URL}/posts?slug=${encodeURIComponent(slug)}&_embed`, {
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) return null;
+    const posts: WPPost[] = await res.json();
+    return posts[0] || null;
+  } catch {
+    return null;
+  }
 }
 
 export async function getCategories(): Promise<WPCategory[]> {
-  const res = await fetch(`${WP_API_URL}/categories`, {
-    next: { revalidate: 3600 },
-  });
-  if (!res.ok) return [];
-  return res.json();
+  try {
+    const res = await fetch(`${WP_API_URL}/categories`, {
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) return [];
+    return res.json();
+  } catch {
+    return [];
+  }
 }
