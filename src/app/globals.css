@@ -2,12 +2,12 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-brand-red: #E8432D;
+  --color-brand-red: #FF4627;
   --color-brand-red-light: #FF6B52;
-  --color-brand-red-dark: #C13420;
-  --color-brand-blue: #4AC4E0;
-  --color-brand-blue-light: #7DD8EC;
-  --color-brand-blue-dark: #2BA3C0;
+  --color-brand-red-dark: #D93A1F;
+  --color-brand-blue: #28C1DF;
+  --color-brand-blue-light: #5DD4EC;
+  --color-brand-blue-dark: #1FA3BD;
   --color-surface: #FAFAF8;
   --color-surface-alt: #F2F0EC;
   --color-surface-dark: #1A1A1E;

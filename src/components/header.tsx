@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const navLinks = [
   { href: "/services", label: "Services" },
@@ -16,12 +17,9 @@ export function Header() {
   return (
     <header className="border-b border-border bg-surface">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        {/* Logo with bracket motif */}
-        <Link href="/" className="flex items-center gap-0.5 font-display text-xl font-bold tracking-tight">
-          <span className="text-brand-red">&lt;</span>
-          <span className="text-text">AK</span>
-          <span className="text-brand-blue">Studio</span>
-          <span className="text-brand-red">&gt;</span>
+        {/* Logo */}
+        <Link href="/" className="flex items-center">
+          <Image src="/images/logo.svg" alt="AK Studio" width={120} height={52} priority />
         </Link>
 
         {/* Desktop nav */}
