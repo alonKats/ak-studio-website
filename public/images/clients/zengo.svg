@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" width="160" height="40">
+  <!-- ZenGo Z mark (simplified from their brand) -->
+  <g transform="translate(2, 2) scale(0.9)">
+    <!-- Rounded square background -->
+    <rect x="0" y="0" width="36" height="36" rx="8" fill="#FFFFFF"/>
+    <!-- Z letterform -->
+    <path d="M8 10 L22 10 C24 10 25 11 24 13 L14 23 L26 23 C28 23 29 24 28 26 L8 26 C6 26 5 25 6 23 L16 13 L8 13 C6 13 5 12 6 10 Z" fill="#131317"/>
+  </g>
+  <!-- "zengo" text -->
+  <text x="44" y="27" font-family="'Space Grotesk', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="22" fill="#FFFFFF" letter-spacing="0.02em">zengo</text>
+</svg>

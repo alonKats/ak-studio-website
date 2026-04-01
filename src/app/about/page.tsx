@@ -29,8 +29,8 @@ export default function AboutPage() {
             <p className="mt-1 font-headline text-xs uppercase tracking-widest text-on-surface-variant/60">Projects Delivered</p>
           </div>
           <div>
-            <p className="font-headline text-4xl font-bold text-primary-container">6</p>
-            <p className="mt-1 font-headline text-xs uppercase tracking-widest text-on-surface-variant/60">Active Clients</p>
+            <p className="font-headline text-4xl font-bold text-primary-container">12</p>
+            <p className="mt-1 font-headline text-xs uppercase tracking-widest text-on-surface-variant/60">Happy Clients</p>
           </div>
         </div>
 

@@ -8,6 +8,7 @@ export interface CaseStudy {
   results: string[];
   stack: string[];
   logo: string;
+  image?: string;
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -21,6 +22,7 @@ export const caseStudies: CaseStudy[] = [
     results: ["5+ years of continuous collaboration", "Multiple brand websites built and maintained", "Seamless support across WordPress, Next.js, and Vue stacks"],
     stack: ["WordPress", "Next.js", "Vue", "DevOps"],
     logo: "/images/clients/freightos.svg",
+    image: "/images/portfolio/freightos.png",
   },
   {
     slug: "appsflyer",
@@ -32,6 +34,7 @@ export const caseStudies: CaseStudy[] = [
     results: ["Consistent delivery across multiple projects", "Fast turnaround on time-sensitive marketing pages", "Reliable partnership spanning multiple years"],
     stack: ["WordPress", "Next.js"],
     logo: "/images/clients/appsflyer.svg",
+    image: "/images/portfolio/appsflyer.png",
   },
   {
     slug: "datarails",
@@ -43,5 +46,6 @@ export const caseStudies: CaseStudy[] = [
     results: ["6+ years of continuous collaboration", "Adapted to evolving tech stack requirements", "Supported growth from startup to established platform"],
     stack: ["WordPress", "Next.js", "Vue"],
     logo: "/images/clients/datarails.svg",
+    image: "/images/portfolio/datarails.png",
   },
 ];

@@ -20,14 +20,25 @@ const baseBgColors = [
   "bg-surface-highest",
 ];
 
+const accentColors = [
+  "bg-primary-container",
+  "bg-secondary-container",
+  "bg-primary",
+  "bg-secondary",
+];
+
 export function ServiceCard({ service, variant = "compact", index = 0 }: ServiceCardProps) {
   const num = String(index + 1).padStart(2, "0");
   const hoverColor = hoverColors[index % hoverColors.length];
   const baseBg = baseBgColors[index % baseBgColors.length];
+  const accent = accentColors[index % accentColors.length];
 
   if (variant === "compact") {
     return (
       <div className={`group relative aspect-square ${baseBg} p-8 transition-all duration-500 ${hoverColor} flex flex-col justify-between overflow-hidden`}>
+        {/* Top accent line */}
+        <div className={`absolute top-0 left-0 h-[3px] w-12 ${accent} transition-all duration-500 group-hover:w-full`} />
+
         {/* Number watermark */}
         <span className="font-headline text-5xl font-bold text-white/10 transition-colors duration-500 group-hover:text-white/20">
           {num}
