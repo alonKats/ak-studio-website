@@ -13,9 +13,27 @@ export default function AboutPage() {
       <p className="font-display text-sm font-bold tracking-widest text-brand-blue">
         &lt; About /&gt;
       </p>
-      <h1 className="mt-3 font-display text-3xl font-bold text-text">About AK Studio</h1>
+      <h1 className="mt-3 font-display text-3xl font-bold text-text sm:text-4xl">About AK Studio</h1>
 
-      <div className="mt-8 space-y-6 text-text-muted leading-relaxed">
+      {/* Stats row */}
+      <div className="mt-10 flex flex-wrap gap-8 sm:gap-14 border-y border-border py-8">
+        <div>
+          <p className="font-display text-3xl font-bold text-brand-red">8+</p>
+          <p className="mt-1 text-sm text-text-muted">Years in Business</p>
+        </div>
+        <div className="hidden sm:block w-px bg-border" />
+        <div>
+          <p className="font-display text-3xl font-bold text-brand-red">50+</p>
+          <p className="mt-1 text-sm text-text-muted">Projects Delivered</p>
+        </div>
+        <div className="hidden sm:block w-px bg-border" />
+        <div>
+          <p className="font-display text-3xl font-bold text-brand-red">6</p>
+          <p className="mt-1 text-sm text-text-muted">Active Clients</p>
+        </div>
+      </div>
+
+      <div className="mt-10 space-y-6 text-text-muted leading-relaxed">
         <p>
           AK Studio is a web development and AI integration studio run by Alon
           Katziri. Based in Costa Rica, working with tech companies around the
@@ -37,7 +55,14 @@ export default function AboutPage() {
           kind of stuff that actually saves time and money.
         </p>
 
-        <h2 className="font-display text-xl font-semibold text-text pt-4">
+        {/* Visual divider */}
+        <div className="flex items-center gap-4 py-4">
+          <div className="h-px flex-1 bg-border" />
+          <span className="font-display text-sm font-bold text-brand-red/30">&lt;/&gt;</span>
+          <div className="h-px flex-1 bg-border" />
+        </div>
+
+        <h2 className="font-display text-xl font-semibold text-text pt-2">
           <span className="text-brand-red">&lt;</span> How We Work <span className="text-brand-red">/&gt;</span>
         </h2>
 
@@ -54,14 +79,14 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <div className="mt-12 rounded-lg border border-brand-blue/20 bg-surface-alt p-8">
+      <div className="mt-12 rounded-lg border border-brand-blue/20 bg-surface-alt p-8 transition-all hover:border-brand-blue/40 hover:shadow-lg hover:shadow-brand-blue/5">
         <h2 className="font-display text-xl font-semibold text-text">Want to work together?</h2>
         <p className="mt-2 text-text-muted">
           I&apos;m always open to hearing about interesting projects.
         </p>
         <Link
           href="/contact"
-          className="mt-5 inline-block rounded-md bg-brand-red px-6 py-2.5 font-display text-sm font-semibold text-text-light hover:bg-brand-red-light"
+          className="mt-5 inline-block rounded-md bg-brand-red px-6 py-2.5 font-display text-sm font-semibold text-text-light transition-all hover:bg-brand-red-light hover:shadow-lg hover:shadow-brand-red/20"
         >
           Get in Touch
         </Link>

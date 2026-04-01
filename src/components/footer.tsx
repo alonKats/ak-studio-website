@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { siteConfig } from "@/data/site";
 
 export function Footer() {
@@ -8,17 +9,14 @@ export function Footer() {
         <div className="flex flex-col justify-between gap-12 sm:flex-row">
           {/* Brand */}
           <div>
-            <p className="flex items-center gap-0.5 font-display text-xl font-bold tracking-tight">
-              <span className="text-brand-red">&lt;</span>
-              <span className="text-text-light">AK</span>
-              <span className="text-brand-blue">Studio</span>
-              <span className="text-brand-red">&gt;</span>
-            </p>
-            <p className="mt-2 text-sm text-text-light/60">{siteConfig.tagline}</p>
-            {/* Decorative brackets */}
-            <p className="mt-6 font-display text-4xl font-bold tracking-widest text-brand-red/10 select-none" aria-hidden="true">
-              &lt; / &gt;
-            </p>
+            <Image
+              src="/images/logo.svg"
+              alt="AK Studio"
+              width={140}
+              height={36}
+              className="brightness-0 invert"
+            />
+            <p className="mt-3 text-sm text-text-light/60 max-w-xs">{siteConfig.tagline}</p>
           </div>
 
           {/* Links */}
@@ -43,9 +41,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-text-light/10 pt-8">
+        <div className="mt-12 border-t border-text-light/10 pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <p className="text-sm text-text-light/40">
             &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          </p>
+          <p className="font-display text-sm text-text-light/15 select-none" aria-hidden="true">
+            &lt; built with care /&gt;
           </p>
         </div>
       </div>
