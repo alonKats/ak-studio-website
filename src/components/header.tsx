@@ -15,11 +15,11 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="border-b border-border bg-surface">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#131317]/80 backdrop-blur-xl">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-8 py-5">
         {/* Logo */}
-        <Link href="/" className="flex items-center">
-          <Image src="/images/logo.svg" alt="AK Studio" width={120} height={52} priority />
+        <Link href="/" className="flex items-center gap-0.5">
+          <Image src="/images/logo.svg" alt="AK Studio" width={120} height={52} priority className="brightness-0 invert" />
         </Link>
 
         {/* Desktop nav */}
@@ -28,14 +28,14 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-text-muted transition-colors hover:text-brand-red"
+              className="font-headline text-xs font-medium uppercase tracking-widest text-white/70 transition-colors hover:text-brand-red"
             >
               {link.label}
             </Link>
           ))}
           <Link
             href="/contact"
-            className="rounded-md bg-brand-red px-5 py-2.5 text-sm font-semibold text-text-light transition-colors hover:bg-brand-red-light"
+            className="bg-primary-container px-6 py-2.5 font-headline text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-brand-red"
           >
             Let&apos;s Talk
           </Link>
@@ -44,7 +44,7 @@ export function Header() {
         {/* Mobile toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="text-text md:hidden"
+          className="text-white md:hidden"
           aria-label="Toggle menu"
         >
           {mobileOpen ? (
@@ -57,13 +57,13 @@ export function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-border px-6 pb-6 pt-2 md:hidden">
+        <div className="bg-surface px-8 pb-8 pt-4 md:hidden">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="block py-3 text-sm font-medium text-text-muted hover:text-brand-red"
+              className="block py-3 font-headline text-xs font-medium uppercase tracking-widest text-white/70 hover:text-brand-red"
             >
               {link.label}
             </Link>
@@ -71,7 +71,7 @@ export function Header() {
           <Link
             href="/contact"
             onClick={() => setMobileOpen(false)}
-            className="mt-3 block rounded-md bg-brand-red px-4 py-2.5 text-center text-sm font-semibold text-text-light hover:bg-brand-red-light"
+            className="mt-4 block bg-primary-container px-6 py-2.5 text-center font-headline text-xs font-semibold uppercase tracking-widest text-white hover:bg-brand-red"
           >
             Let&apos;s Talk
           </Link>

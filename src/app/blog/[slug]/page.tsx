@@ -41,28 +41,37 @@ export default async function BlogPostPage({ params }: PageProps) {
   const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
   return (
-    <article className="mx-auto max-w-3xl px-6 py-20">
-      <Link href="/blog" className="group inline-flex items-center gap-2 text-sm text-text-muted hover:text-brand-red">
-        <span className="transition-transform group-hover:-translate-x-1">&larr;</span>
-        Back to blog
-      </Link>
-      <header className="mt-6">
-        <div className="flex items-center gap-3 text-sm text-text-muted">
-          <time>{date}</time>
-          {categories.length > 0 && (<><span className="text-brand-red">-</span><span>{categories.join(", ")}</span></>)}
-        </div>
-        <h1 className="mt-3 font-display text-3xl font-bold text-text sm:text-4xl">{stripHtml(post.title.rendered)}</h1>
-      </header>
-      {/* Content from self-hosted WordPress admin (trusted source) */}
-      <div
-        className="prose prose-lg mt-8 max-w-none text-text-muted prose-headings:font-display prose-headings:text-text prose-a:text-brand-red prose-a:underline-offset-4 hover:prose-a:text-brand-red-light"
-        dangerouslySetInnerHTML={{ __html: post.content.rendered }}
-      />
-      <div className="mt-16 border-t border-border pt-8">
-        <Link href="/contact" className="group inline-flex items-center gap-2 font-display text-sm font-semibold text-brand-red hover:text-brand-red-light">
-          Have a question or want to discuss? Get in touch
-          <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+    <article className="bg-bg pt-32 pb-20">
+      <div className="mx-auto max-w-3xl px-8">
+        <Link href="/blog" className="group inline-flex items-center gap-2 font-headline text-xs uppercase tracking-widest text-on-surface-variant/60 hover:text-primary">
+          <span className="transition-transform group-hover:-translate-x-1">&larr;</span>
+          Back to blog
         </Link>
+        <header className="mt-8">
+          <div className="flex items-center gap-3 text-sm text-on-surface-variant/60">
+            <time>{date}</time>
+            {categories.length > 0 && (
+              <>
+                <span className="text-primary-container">/</span>
+                <span className="font-headline text-xs uppercase tracking-widest text-secondary">{categories.join(", ")}</span>
+              </>
+            )}
+          </div>
+          <h1 className="mt-4 font-headline text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            {stripHtml(post.title.rendered)}
+          </h1>
+        </header>
+        {/* Content from self-hosted WordPress admin (trusted source) */}
+        <div
+          className="prose prose-lg prose-invert mt-12 max-w-none text-on-surface-variant prose-headings:font-headline prose-headings:text-white prose-headings:tracking-tight prose-a:text-secondary prose-a:underline-offset-4 hover:prose-a:text-primary prose-strong:text-on-surface prose-code:text-secondary"
+          dangerouslySetInnerHTML={{ __html: post.content.rendered }}
+        />
+        <div className="mt-20 border-t border-white/5 pt-8">
+          <Link href="/contact" className="group inline-flex items-center gap-2 font-headline text-sm font-semibold uppercase tracking-widest text-primary transition-colors hover:text-primary-container">
+            Have a question? Get in touch
+            <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+          </Link>
+        </div>
       </div>
     </article>
   );

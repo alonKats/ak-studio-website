@@ -11,21 +11,25 @@ export default async function BlogPage() {
   const posts = await getPosts();
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-20">
-      <p className="font-display text-sm font-bold tracking-widest text-brand-blue">
-        &lt; Blog /&gt;
-      </p>
-      <h1 className="mt-3 font-display text-3xl font-bold text-text">Blog</h1>
-      <p className="mt-3 text-lg text-text-muted leading-relaxed">
-        Thoughts on web development, AI, and building products for tech companies.
-      </p>
-      {posts.length === 0 ? (
-        <p className="mt-8 text-text-muted">Posts coming soon.</p>
-      ) : (
-        <div className="mt-8 grid gap-4">
-          {posts.map((post) => (<BlogPostCard key={post.id} post={post} />))}
-        </div>
-      )}
+    <div className="bg-bg pt-32 pb-20">
+      <div className="mx-auto max-w-3xl px-8">
+        <p className="font-headline text-sm font-medium uppercase tracking-widest text-secondary">
+          &lt; Blog /&gt;
+        </p>
+        <h1 className="mt-4 font-headline text-5xl font-bold uppercase tracking-tighter text-white sm:text-6xl">
+          BLOG
+        </h1>
+        <p className="mt-6 text-lg font-light leading-relaxed text-on-surface-variant">
+          Thoughts on web development, AI, and building products for tech companies.
+        </p>
+        {posts.length === 0 ? (
+          <p className="mt-12 text-on-surface-variant/60">Posts coming soon.</p>
+        ) : (
+          <div className="mt-12 grid gap-4">
+            {posts.map((post) => (<BlogPostCard key={post.id} post={post} />))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

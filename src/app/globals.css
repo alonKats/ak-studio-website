@@ -2,60 +2,37 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
+  --color-bg: #131317;
+  --color-surface: #1f1f23;
+  --color-surface-low: #1b1b1f;
+  --color-surface-high: #2a2a2e;
+  --color-surface-highest: #353439;
+  --color-primary: #ffb4a5;
+  --color-primary-container: #ff5638;
+  --color-secondary: #4bd7f5;
+  --color-secondary-container: #01b6d3;
+  --color-on-surface: #e4e1e7;
+  --color-on-surface-variant: #e6bdb5;
+  --color-on-primary-container: #590700;
+  --color-on-secondary-container: #00424e;
+  --color-outline-variant: #5c403a;
   --color-brand-red: #FF4627;
-  --color-brand-red-light: #FF6B52;
-  --color-brand-red-dark: #D93A1F;
-  --color-brand-blue: #28C1DF;
-  --color-brand-blue-light: #5DD4EC;
-  --color-brand-blue-dark: #1FA3BD;
-  --color-surface: #FAFAF8;
-  --color-surface-alt: #F2F0EC;
-  --color-surface-dark: #1A1A1E;
-  --color-text: #1A1A1E;
-  --color-text-muted: #64645F;
-  --color-text-light: #FAFAF8;
-  --color-border: #E5E3DD;
-  --font-body: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Heading styles using display font */
+body {
+  background-color: #131317;
+  color: #e4e1e7;
+}
+
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
+  font-family: var(--font-headline);
+  letter-spacing: -0.02em;
 }
 
-/* Bracket decorative accent */
-.bracket-accent::before {
-  content: "<";
-  color: var(--color-brand-red);
-  font-family: var(--font-display);
-  font-weight: 700;
-}
-
-.bracket-accent::after {
-  content: ">";
-  color: var(--color-brand-red);
-  font-family: var(--font-display);
-  font-weight: 700;
-}
-
-/* Section divider with bracket motif */
-.bracket-divider {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  color: var(--color-brand-red);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.25rem;
-  opacity: 0.3;
-}
-
-.bracket-divider::before,
-.bracket-divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--color-border);
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+  color: transparent;
 }

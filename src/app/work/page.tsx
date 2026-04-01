@@ -11,29 +11,41 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-20">
-      <p className="font-display text-sm font-bold tracking-widest text-brand-blue">
-        &lt; Work /&gt;
-      </p>
-      <h1 className="mt-3 font-display text-3xl font-bold text-text">Our Work</h1>
-      <p className="mt-3 max-w-2xl text-lg text-text-muted leading-relaxed">
-        We&apos;ve been building web products for international tech companies since 2018. Here are some of the teams we&apos;ve worked with.
-      </p>
-      <div className="mt-8"><ClientLogos /></div>
-      <div className="mt-12 grid gap-6">
-        {caseStudies.map((study) => (
-          <CaseStudyCard key={study.slug} study={study} />
-        ))}
-      </div>
-      <div className="mt-16 rounded-lg bg-brand-red p-8 sm:p-10">
-        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="font-display text-xl font-semibold text-text-light">Want to be our next success story?</h2>
-            <p className="mt-2 text-text-light/70">Let&apos;s talk about what we can build together.</p>
+    <div className="bg-bg pt-32 pb-20">
+      <div className="mx-auto max-w-7xl px-8">
+        <p className="font-headline text-sm font-medium uppercase tracking-widest text-secondary">
+          &lt; Work /&gt;
+        </p>
+        <h1 className="mt-4 font-headline text-5xl font-bold uppercase tracking-tighter text-white sm:text-6xl lg:text-7xl">
+          OUR WORK
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-on-surface-variant">
+          We&apos;ve been building web products for international tech companies since 2018. Here are some of the teams we&apos;ve worked with.
+        </p>
+
+        <div className="mt-12">
+          <ClientLogos />
+        </div>
+
+        <div className="mt-16 grid gap-4">
+          {caseStudies.map((study) => (
+            <CaseStudyCard key={study.slug} study={study} />
+          ))}
+        </div>
+
+        <div className="mt-20 bg-primary-container p-10 sm:p-14">
+          <div className="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-headline text-3xl font-bold uppercase tracking-tight text-white">Want to be our next success story?</h2>
+              <p className="mt-3 text-white/70">Let&apos;s talk about what we can build together.</p>
+            </div>
+            <Link
+              href="/contact"
+              className="shrink-0 bg-white px-8 py-3.5 font-headline text-sm font-semibold uppercase tracking-widest text-[#131317] transition-colors hover:bg-on-surface"
+            >
+              START A PROJECT
+            </Link>
           </div>
-          <Link href="/contact" className="shrink-0 rounded-md bg-surface px-6 py-2.5 font-display font-semibold text-text transition-colors hover:bg-surface-alt">
-            Start a Project
-          </Link>
         </div>
       </div>
     </div>

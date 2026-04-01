@@ -5,3 +5,5 @@ Chronological record of development work.
 | Date | Commit | Summary | Files |
 |------|--------|---------|-------|
 | %Y->- (HEAD -> main) | 7f38d8e | Redesign with brand colors and distinctive visual identity | src/app/about/page.tsx, src/app/blog/[slug]/page.tsx, src/app/blog/page.tsx, src/app/contact/page.tsx, src/app/globals.css, +11 more |
+| %Y->- (HEAD -> main) | 032e9cc | Update brand colors to match official guide and add SVG logo | .claude/commands/update-architecture.md, ARCHITECTURE.md, DECISIONS.md, DEVLOG.md, public/images/logo.svg, +2 more |
+| %Y->- (HEAD -> main) | e59ddd5 | Major visual upgrade — custom icons, richer hero, stats, value props | src/app/about/page.tsx, src/app/page.tsx, src/components/client-logos.tsx, src/components/footer.tsx, src/components/icons.tsx, +1 more |

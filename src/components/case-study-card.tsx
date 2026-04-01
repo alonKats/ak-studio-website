@@ -2,38 +2,44 @@ import { CaseStudy } from "@/data/case-studies";
 
 export function CaseStudyCard({ study }: { study: CaseStudy }) {
   return (
-    <div className="rounded-lg border border-border bg-surface p-8">
-      <p className="font-display text-sm font-semibold text-brand-blue">{study.client}</p>
-      <h3 className="mt-2 font-display text-xl font-semibold text-text">{study.title}</h3>
-      <p className="mt-3 text-text-muted leading-relaxed">{study.summary}</p>
+    <div className="bg-surface-high p-8 sm:p-10 transition-all duration-500 hover:bg-surface-highest">
+      <p className="font-headline text-sm font-medium uppercase tracking-widest text-secondary">{study.client}</p>
+      <h3 className="mt-3 font-headline text-2xl font-bold uppercase tracking-tight text-white">{study.title}</h3>
+      <p className="mt-4 text-on-surface-variant leading-relaxed">{study.summary}</p>
+
+      <div className="mt-8">
+        <h4 className="font-headline text-xs font-semibold uppercase tracking-widest text-primary">
+          Challenge
+        </h4>
+        <p className="mt-2 text-sm text-on-surface-variant/70">{study.challenge}</p>
+      </div>
+
       <div className="mt-6">
-        <h4 className="font-display text-sm font-semibold text-text">
-          <span className="text-brand-red">&lt;</span> Challenge <span className="text-brand-red">/&gt;</span>
+        <h4 className="font-headline text-xs font-semibold uppercase tracking-widest text-primary">
+          Solution
         </h4>
-        <p className="mt-1 text-sm text-text-muted">{study.challenge}</p>
+        <p className="mt-2 text-sm text-on-surface-variant/70">{study.solution}</p>
       </div>
-      <div className="mt-4">
-        <h4 className="font-display text-sm font-semibold text-text">
-          <span className="text-brand-red">&lt;</span> Solution <span className="text-brand-red">/&gt;</span>
+
+      <div className="mt-6">
+        <h4 className="font-headline text-xs font-semibold uppercase tracking-widest text-primary">
+          Results
         </h4>
-        <p className="mt-1 text-sm text-text-muted">{study.solution}</p>
-      </div>
-      <div className="mt-4">
-        <h4 className="font-display text-sm font-semibold text-text">
-          <span className="text-brand-red">&lt;</span> Results <span className="text-brand-red">/&gt;</span>
-        </h4>
-        <ul className="mt-1 space-y-1">
+        <ul className="mt-2 space-y-1.5">
           {study.results.map((result) => (
-            <li key={result} className="flex items-start gap-2.5 text-sm text-text-muted">
-              <span className="mt-0.5 font-display font-bold text-brand-red">&gt;</span>
+            <li key={result} className="flex items-start gap-2.5 text-sm text-on-surface-variant/70">
+              <span className="mt-0.5 font-headline font-bold text-primary-container">&gt;</span>
               {result}
             </li>
           ))}
         </ul>
       </div>
-      <div className="mt-6 flex flex-wrap gap-2">
+
+      <div className="mt-8 flex flex-wrap gap-2">
         {study.stack.map((tech) => (
-          <span key={tech} className="rounded-full border border-brand-blue/20 bg-brand-blue/5 px-3 py-1 text-xs font-medium text-brand-blue-dark">{tech}</span>
+          <span key={tech} className="bg-white/5 px-3 py-1 font-headline text-[10px] uppercase tracking-widest text-secondary">
+            {tech}
+          </span>
         ))}
       </div>
     </div>
