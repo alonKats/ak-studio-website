@@ -12,8 +12,13 @@ export default async function BlogPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-20">
-      <h1 className="text-3xl font-bold text-brand">Blog</h1>
-      <p className="mt-3 text-lg text-text-muted">Thoughts on web development, AI, and building products for tech companies.</p>
+      <p className="font-display text-sm font-bold tracking-widest text-brand-blue">
+        &lt; Blog /&gt;
+      </p>
+      <h1 className="mt-3 font-display text-3xl font-bold text-text">Blog</h1>
+      <p className="mt-3 text-lg text-text-muted leading-relaxed">
+        Thoughts on web development, AI, and building products for tech companies.
+      </p>
       {posts.length === 0 ? (
         <p className="mt-8 text-text-muted">Posts coming soon.</p>
       ) : (

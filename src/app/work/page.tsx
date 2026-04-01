@@ -11,10 +11,13 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-20">
-      <h1 className="text-3xl font-bold text-brand">Our Work</h1>
-      <p className="mt-3 max-w-2xl text-lg text-text-muted">
-        We've been building web products for international tech companies since 2018. Here are some of the teams we've worked with.
+    <div className="mx-auto max-w-6xl px-6 py-20">
+      <p className="font-display text-sm font-bold tracking-widest text-brand-blue">
+        &lt; Work /&gt;
+      </p>
+      <h1 className="mt-3 font-display text-3xl font-bold text-text">Our Work</h1>
+      <p className="mt-3 max-w-2xl text-lg text-text-muted leading-relaxed">
+        We&apos;ve been building web products for international tech companies since 2018. Here are some of the teams we&apos;ve worked with.
       </p>
       <div className="mt-8"><ClientLogos /></div>
       <div className="mt-12 grid gap-6">
@@ -22,10 +25,16 @@ export default function WorkPage() {
           <CaseStudyCard key={study.slug} study={study} />
         ))}
       </div>
-      <div className="mt-16 rounded-lg bg-brand p-8 text-center">
-        <h2 className="text-xl font-semibold text-white">Want to be our next success story?</h2>
-        <p className="mt-2 text-white/70">Let's talk about what we can build together.</p>
-        <Link href="/contact" className="mt-4 inline-block rounded-md bg-accent px-5 py-2.5 font-medium text-brand hover:bg-accent-hover">Start a Project</Link>
+      <div className="mt-16 rounded-lg bg-brand-red p-8 sm:p-10">
+        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-display text-xl font-semibold text-text-light">Want to be our next success story?</h2>
+            <p className="mt-2 text-text-light/70">Let&apos;s talk about what we can build together.</p>
+          </div>
+          <Link href="/contact" className="shrink-0 rounded-md bg-surface px-6 py-2.5 font-display font-semibold text-text transition-colors hover:bg-surface-alt">
+            Start a Project
+          </Link>
+        </div>
       </div>
     </div>
   );
