@@ -1,80 +1,213 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
+
+/* =========================================================================
+   AK Studio — Design Tokens
+   Typography-first. One bold contrast color. No shadows. No radii. No icons.
+   ========================================================================= */
 
 @theme {
-  --color-bg: #131317;
-  --color-surface: #1f1f23;
-  --color-surface-low: #1b1b1f;
-  --color-surface-high: #2a2a2e;
-  --color-surface-highest: #353439;
-  --color-primary: #ffb4a5;
-  --color-primary-container: #ff5638;
-  --color-secondary: #4bd7f5;
-  --color-secondary-container: #01b6d3;
-  --color-on-surface: #e4e1e7;
-  --color-on-surface-variant: #e6bdb5;
-  --color-on-primary-container: #590700;
-  --color-on-secondary-container: #00424e;
-  --color-outline-variant: #5c403a;
-  --color-brand-red: #FF4627;
-  --font-headline: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  /* Color: neutrals */
+  --color-bone: #F2EFE9;
+  --color-ink: #171513;
+  --color-stone: #8A847B;
+  /* Color: accent (one per page, used as block / large type) */
+  --color-signal: #E54B19;
+
+  /* Typefaces */
+  --font-display: var(--font-newsreader), "Times New Roman", Georgia, serif;
+  --font-body: var(--font-hanken-grotesk), -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  /* Type scale */
+  --text-display: clamp(72px, 12vw, 160px);
+  --text-h1: clamp(56px, 7vw, 104px);
+  --text-h2: clamp(40px, 4.5vw, 64px);
+  --text-h3: clamp(28px, 2.4vw, 36px);
+  --text-body-lg: 22px;
+  --text-body: 18px;
+  --text-small: 15px;
+  --text-label: 13px;
+
+  /* Spacing scale (8pt base, generous) */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 16px;
+  --spacing-4: 24px;
+  --spacing-5: 32px;
+  --spacing-6: 48px;
+  --spacing-7: 64px;
+  --spacing-8: 96px;
+  --spacing-9: 120px;
+  --spacing-10: 160px;
+  --spacing-11: 240px;
 }
 
-body {
-  background-color: #131317;
-  color: #e4e1e7;
+:root {
+  /* Layout */
+  --margin-page: clamp(24px, 6vw, 120px);
+  --rule: 1px solid var(--color-ink);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+}
+
+html, body {
+  background: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-headline);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* Display — used for hero only */
+.display {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 12vw, 160px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-optical-sizing: auto;
+}
+
+.h1 {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 7vw, 104px);
+  font-weight: 400;
+  line-height: 1.02;
   letter-spacing: -0.02em;
 }
 
-.text-stroke {
-  -webkit-text-stroke: 2px rgba(255, 180, 165, 0.3);
-  color: transparent;
+.h2 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.5vw, 64px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 
-/* Infinite logo marquee */
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+.h3 {
+  font-family: var(--font-body);
+  font-size: clamp(28px, 2.4vw, 36px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
-.marquee-track {
-  animation: marquee 35s linear infinite;
+.body-lg {
+  font-size: 22px;
+  line-height: 1.4;
+  max-width: 56ch;
 }
 
-.marquee-track:hover {
-  animation-play-state: paused;
+.body-default {
+  font-size: 18px;
+  line-height: 1.5;
+  max-width: 62ch;
 }
 
-/* Ocean wave animation */
-@keyframes wave1 {
-  0%, 100% { d: path("M0,40 C150,65 350,15 500,40 C650,65 850,15 1000,40 C1150,65 1350,15 1500,40 L1500,100 L0,100 Z"); }
-  50% { d: path("M0,40 C150,15 350,65 500,40 C650,15 850,65 1000,40 C1150,15 1350,65 1500,40 L1500,100 L0,100 Z"); }
+.body-small {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-stone);
 }
 
-@keyframes wave2 {
-  0%, 100% { d: path("M0,50 C200,75 300,25 500,50 C700,75 800,25 1000,50 C1200,75 1300,25 1500,50 L1500,100 L0,100 Z"); }
-  50% { d: path("M0,50 C200,25 300,75 500,50 C700,25 800,75 1000,50 C1200,25 1300,75 1500,50 L1500,100 L0,100 Z"); }
+.label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 500;
 }
 
-@keyframes wave3 {
-  0%, 100% { d: path("M0,60 C180,80 320,40 500,60 C680,80 820,40 1000,60 C1180,80 1320,40 1500,60 L1500,100 L0,100 Z"); }
-  50% { d: path("M0,60 C180,40 320,80 500,60 C680,40 820,80 1000,60 C1180,40 1320,80 1500,60 L1500,100 L0,100 Z"); }
+/* Italic in display = brand voice */
+.display em,
+.h1 em,
+.h2 em {
+  font-style: italic;
+  font-weight: inherit;
 }
 
-.wave-1 { animation: wave1 7s ease-in-out infinite; }
-.wave-2 { animation: wave2 5s ease-in-out infinite; }
-.wave-3 { animation: wave3 8s ease-in-out infinite; }
+/* Accent-colored single word inside a headline */
+.accent-word {
+  color: var(--color-signal);
+}
 
-/* Hero gradient mesh */
-.hero-glow {
-  background:
-    radial-gradient(ellipse 60% 50% at 15% 40%, rgba(255, 86, 56, 0.15) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 60% at 85% 25%, rgba(75, 215, 245, 0.10) 0%, transparent 70%),
-    radial-gradient(ellipse 70% 50% at 50% 90%, rgba(1, 182, 211, 0.12) 0%, transparent 60%);
+/* Link — underline by default, no color change on hover */
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness var(--dur-fast) var(--ease);
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* The single bold CTA button — used at most once per page */
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 22px 32px;
+  background: var(--color-ink);
+  color: var(--color-bone);
+  border: none;
+  border-radius: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), opacity 80ms var(--ease);
+}
+
+.btn:hover {
+  background: var(--color-signal);
+}
+
+.btn:active {
+  opacity: 0.7;
+}
+
+/* Hairline rule — the only divider */
+.rule {
+  border: none;
+  border-top: var(--rule);
+  margin: 0;
+}
+
+/* Eyebrow / kicker pattern */
+.eyebrow {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-ink);
+  font-weight: 500;
+  display: inline-block;
+}
+
+/* Page-level container that respects design system margins */
+.page-px {
+  padding-left: var(--margin-page);
+  padding-right: var(--margin-page);
+}
+
+/* Project list row — hover translates 8px right */
+.row-hover {
+  transition: transform 200ms var(--ease);
+}
+
+.row-hover:hover {
+  transform: translateX(8px);
 }
