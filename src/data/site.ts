@@ -1,13 +1,13 @@
 export const siteConfig = {
   name: "AK Studio",
-  tagline: "Web Development & AI Solutions for Tech Companies",
+  tagline: "Not a vendor. A team member.",
   description:
-    "We build, integrate, and scale web and AI solutions for international tech companies.",
-  url: "https://akstudio.dev",
-  email: "hello@akstudio.dev",
+    "AK Studio has spent six years building software inside hi-tech companies. We don't pitch. We don't hand off. We sit with the team, write the code, and stay through the next thing.",
+  url: "https://ak-studio.co.il",
+  email: "alon@ak-studio.co.il",
   socials: {
-    linkedin: "https://linkedin.com/company/ak-studio-dev",
-    twitter: "https://x.com/akstudiodev",
-    github: "https://github.com/akstudiodev",
+    linkedin: "https://linkedin.com/in/alonkatziri",
+    twitter: "https://x.com/alonkatziri",
+    github: "https://github.com/alonKats",
   },
 } as const;

@@ -27,18 +27,11 @@
   --text-small: 15px;
   --text-label: 13px;
 
-  /* Spacing scale (8pt base, generous) */
-  --spacing-1: 4px;
-  --spacing-2: 8px;
-  --spacing-3: 16px;
-  --spacing-4: 24px;
-  --spacing-5: 32px;
-  --spacing-6: 48px;
-  --spacing-7: 64px;
-  --spacing-8: 96px;
-  --spacing-9: 120px;
-  --spacing-10: 160px;
-  --spacing-11: 240px;
+  /* Spacing — leave Tailwind's default scale alone. The design system's
+     8pt-based spacing values (4 / 8 / 16 / 24 / 32 / 48 / 64 / 96 / 120 / 160
+     / 240px) all map to Tailwind defaults (1 / 2 / 4 / 6 / 8 / 12 / 16 / 24 /
+     30 / 40 / 60). Don't redefine --spacing-N here or we'll override Tailwind's
+     numeric size utilities (h-8 etc.). */
 }
 
 :root {

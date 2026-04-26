@@ -20,9 +20,15 @@ export function ClientLogos() {
 
   return (
     <div className="relative w-full overflow-hidden">
-      {/* Fade edges */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-surface-low to-transparent sm:w-32" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-surface-low to-transparent sm:w-32" />
+      {/* Edge fade — bone bg → transparent so the marquee dissolves into the page */}
+      <div
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 sm:w-32"
+        style={{ background: "linear-gradient(to right, var(--color-bone), transparent)" }}
+      />
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 sm:w-32"
+        style={{ background: "linear-gradient(to left, var(--color-bone), transparent)" }}
+      />
 
       <div className="marquee-track flex items-center gap-14 whitespace-nowrap sm:gap-20">
         {doubled.map((client, i) => (
@@ -36,7 +42,7 @@ export function ClientLogos() {
               alt={client.name}
               width={160}
               height={36}
-              className="h-full w-auto object-contain brightness-0 invert opacity-40 transition-opacity duration-300 hover:opacity-90"
+              className="h-full w-auto object-contain opacity-30 grayscale transition-opacity duration-300 hover:opacity-90"
             />
           </div>
         ))}
